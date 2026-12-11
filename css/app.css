@@ -238,7 +238,7 @@ details[open]>summary::before{transform:rotate(90deg)}
 .breath .count{color:var(--muted);font-size:.9rem}
 .seizure .clock{font-weight:800;font-size:4.2rem;line-height:1;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .seizure.over{background:var(--alert);color:#fff}
-.seizure.over .note{color:#fff}
+.seizure.over .note,.seizure.over .label{color:#fff}
 .seizure.over .btn{background:#fff;color:var(--alert)}
 .zone{border-radius:14px;padding:12px 14px;font-weight:600}
 .zone.g{background:var(--ok-soft);color:#24523f}

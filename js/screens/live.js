@@ -25,7 +25,8 @@ export function render(root) {
   const dim = c.tool === "dim" && a.dim !== false;
   document.body.classList.toggle("dimbody", dim);
   root.className = "wrap live" + (dim ? " dim" : "");
-  root.style.cssText = condStyle(c);
+  // the condition colour is set inline, so the dimmed tint has to be set inline too
+  root.style.cssText = condStyle(c) + (dim ? ";--cs:#2e2840" : "");
   mount(root, 
     head(a, c, dim),
     TOOLS[c.tool]?.(a, c),

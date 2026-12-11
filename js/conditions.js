@@ -61,7 +61,7 @@ export const CONDITIONS = {
     triggers: ["Wenig Schlaf", "Medikament vergessen", "Alkohol", "Stress", "Flackerlicht", "Fieber/Infekt", "Periode"],
     plan: ["Uhrzeit merken – der Timer läuft", "Gefährliche Gegenstände wegräumen", "Kopf weich polstern", "Nicht festhalten, nichts in den Mund", "Nach dem Anfall: stabile Seitenlage", "Dabeibleiben, bis die Person wieder ganz wach ist", "Notfallmedikament nur wie verordnet"],
     redFlags: ["Anfall dauert länger als 5 Minuten", "Mehrere Anfälle hintereinander, ohne dazwischen aufzuwachen", "Verletzung, Atemprobleme oder Anfall im Wasser", "Erster Anfall überhaupt oder die Person wird nicht wieder wach"],
-    helper: ["Ruhe bewahren und auf die Uhr schauen – oder unten den Anfall-Timer starten", "Gefährliche Gegenstände wegräumen, Kopf weich polstern", "Nicht festhalten und nichts in den Mund stecken", "Nach dem Anfall in die stabile Seitenlage bringen und dabeibleiben", "Länger als 5 Minuten oder Verletzung: 144"],
+    helper: ["Ruhe bewahren und auf die Uhr schauen – oder den Anfall-Timer starten", "Gefährliche Gegenstände wegräumen, Kopf weich polstern", "Nicht festhalten und nichts in den Mund stecken", "Nach dem Anfall in die stabile Seitenlage bringen und dabeibleiben", "Länger als 5 Minuten oder Verletzung: 144"],
     daily: ["meds", "sleep"], tool: "seizure",
     questions: "z. B. Muss die Dosis meiner Dauermedikation angepasst werden? Darf ich Auto fahren?",
   },
