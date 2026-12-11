@@ -1,7 +1,7 @@
 {
-  "name": "Nierenstein-Tagebuch",
-  "short_name": "Nierenstein",
-  "description": "Trinken, Anfälle und alles Wichtige für den nächsten Arzttermin.",
+  "name": "Lindra – Begleiter bei Anfällen",
+  "short_name": "Lindra",
+  "description": "Anfälle, Attacken und Schübe festhalten, im akuten Moment Hilfe griffbereit haben und dem Arzt einen klaren Bericht geben. Verschlüsselt, ohne Konto.",
   "lang": "de-AT",
   "start_url": "./",
   "scope": "./",
