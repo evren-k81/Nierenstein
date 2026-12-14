@@ -63,7 +63,12 @@ function form(e, justFinished, isNew = false) {
   const c = getCondition(S.p, e.cond);
   const d = { ...e, symptoms: [...(e.symptoms || [])], triggers: [...(e.triggers || [])] };
   const start = h("input", { type: "datetime-local", value: localISO(e.start), required: true });
-  const hours = h("input", { type: "number", min: 0, max: 72, step: 0.25, inputmode: "decimal", value: durMs(e) != null ? +(durMs(e) / 36e5).toFixed(2) : "", placeholder: "z. B. 3" });
+  // duration as hours + minutes; checked by us, not by the browser (no "invalid value" for 0,51 h)
+  const origMin = durMs(e) != null ? Math.round(durMs(e) / 60000) : null;
+  const numIn = (value, label) => h("input", { type: "text", inputmode: "decimal", value, placeholder: "0", "aria-label": label, style: "flex:1;min-width:0;text-align:center" });
+  const hh = numIn(origMin != null ? Math.floor(origMin / 60) : "", "Dauer: Stunden");
+  const mm = numIn(origMin != null ? origMin % 60 : "", "Dauer: Minuten");
+  const readNum = el => { const t = el.value.trim().replace(",", "."); return t === "" ? null : Number(t); };
   const val = h("b", { text: e.intensity ?? 5 });
   const range = c.intensity ? h("input", { type: "range", min: 1, max: 10, value: e.intensity ?? 5, "aria-label": c.intensity.label, oninput: ev => (val.textContent = ev.target.value) }) : null;
   const helped = h("input", { type: "text", maxlength: 300, value: e.helped || "", placeholder: "z. B. Wärme, Medikament, Ruhe" });
@@ -77,19 +82,28 @@ function form(e, justFinished, isNew = false) {
       h("button", { class: "iconbtn", "aria-label": "Zurück", onclick: cancel }, icon("arrowLeft")),
       h("div", null, h("h1", { text: isNew ? "Nachtragen" : justFinished ? "Gespeichert" : "Eintrag bearbeiten" }), h("p", { class: "sub", text: c.name })))),
     justFinished ? h("div", { class: "info", style: condStyle(c) }, h("b", { text: "Gute Besserung! " }), "Magst du noch ergänzen, was geholfen hat? Alles andere ist schon gespeichert.") : null,
-    h("form", { class: "card", style: condStyle(c), onsubmit: ev => {
+    h("form", { class: "card", style: condStyle(c), novalidate: true, onsubmit: ev => {
       ev.preventDefault();
       const s = new Date(start.value).getTime(); if (!Number.isFinite(s)) { toast("Bitte den Beginn angeben"); return; }
-      const hrs = hours.value === "" ? null : Math.max(0, Math.min(72, Number(hours.value)));
+      const hv = readNum(hh), mv = readNum(mm);
+      if ([hv, mv].some(v => v != null && !(Number.isFinite(v) && v >= 0))) { toast("Bitte bei der Dauer nur Zahlen eingeben"); return; }
+      const total = hv == null && mv == null ? null : Math.round((hv || 0) * 60 + (mv || 0));
+      if (total != null && total > 72 * 60) { toast("Die Dauer darf höchstens 72 Stunden sein"); return; }
+      // the field only shows minutes: if start and duration were not touched, keep the exact times
+      // (e.g. a seizure timed to the second)
+      const sameStart = start.value === localISO(e.start);
+      const st = sameStart ? e.start : s;
+      const end = total == null ? null : total === origMin && sameStart ? e.end : st + total * 60000;
       commit(p => {
-        p.episodes[e.id] = { ...e, start: s, end: hrs == null ? null : s + hrs * 36e5, intensity: range ? Number(range.value) : e.intensity,
+        p.episodes[e.id] = { ...e, start: st, end, intensity: range ? Number(range.value) : e.intensity,
           location: d.location || "", symptoms: d.symptoms, triggers: d.triggers, helped: helped.value.trim(), note: note.value.trim() };
       }, { render: false });
       toast("Gespeichert"); go("verlauf");
     } },
       h("div", { class: "two" },
         h("label", { class: "field" }, h("span", { text: "Beginn" }), start),
-        h("label", { class: "field" }, h("span", { text: "Dauer (Stunden)" }), hours)),
+        h("div", { class: "field" }, h("span", { text: "Dauer" }),
+          h("div", { class: "row", style: "flex-wrap:nowrap;gap:8px" }, hh, h("span", { class: "muted", text: "Std." }), mm, h("span", { class: "muted", text: "Min." })))),
       range ? h("div", { class: "field" }, h("span", null, c.intensity.label + ": ", val, " / 10"), range) : null,
       c.locations ? h("div", { class: "field" }, h("span", { text: "Wo?" }), chips(c.locations, d.location, { multi: false, onChange: v => (d.location = v) })) : null,
       c.symptoms.length ? h("div", { class: "field" }, h("span", { text: "Was kam dazu?" }), chips(c.symptoms, d.symptoms, { red: c.red, onChange: v => { d.symptoms = v; redWarn.hidden = !(v.some(s => c.red.includes(s)) && c.redWarn); } })) : null,

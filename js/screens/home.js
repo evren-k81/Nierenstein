@@ -95,7 +95,7 @@ const TRACKER_VIEWS = {
     const inp = h("input", { type: "number", inputmode: "numeric", min: 50, max: 900, placeholder: "z. B. 420", "aria-label": "Peak-Flow in l/min", value: v ?? "" });
     return h("div", { class: "card" },
       h("div", { class: "tk-head" }, h("span", { class: "label", text: "Peak-Flow heute" }), best ? h("span", { class: "note", text: `Bestwert ${best}` }) : h("a", { class: "note", href: "#/einstellungen/eintraege", text: "Bestwert eintragen" })),
-      h("form", { class: "addrow", onsubmit: e => { e.preventDefault(); const n = Math.round(Number(inp.value)); if (!(n >= 50 && n <= 900)) { toast("Bitte einen Wert zwischen 50 und 900 eingeben"); return; } setDay(x => (x.peakflow = n)); toast("Peak-Flow gespeichert"); } },
+      h("form", { class: "addrow", novalidate: true, onsubmit: e => { e.preventDefault(); const n = Math.round(Number(inp.value.replace(",", "."))); if (!(n >= 50 && n <= 900)) { toast("Bitte einen Wert zwischen 50 und 900 eingeben"); return; } setDay(x => (x.peakflow = n)); toast("Peak-Flow gespeichert"); } },
         inp, h("button", { class: "btn" }, "Speichern")),
       v && best ? zone(v, best) : null);
   },

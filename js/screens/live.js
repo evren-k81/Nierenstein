@@ -215,7 +215,7 @@ const TOOLS = {
     const l = last(a, x => x.type === "measure" && x.key === "peakflow");
     const inp = h("input", { type: "number", inputmode: "numeric", min: 50, max: 900, placeholder: "l/min", "aria-label": "Peak-Flow in l/min" });
     return h("div", { class: "card" }, h("h2", { text: "Peak-Flow messen" }),
-      h("form", { class: "addrow", onsubmit: e => { e.preventDefault(); const n = Math.round(Number(inp.value)); if (!(n >= 50 && n <= 900)) { toast("Bitte einen Wert zwischen 50 und 900 eingeben"); return; } log({ type: "measure", key: "peakflow", v: n }, "Peak-Flow gespeichert"); } },
+      h("form", { class: "addrow", novalidate: true, onsubmit: e => { e.preventDefault(); const n = Math.round(Number(inp.value.replace(",", "."))); if (!(n >= 50 && n <= 900)) { toast("Bitte einen Wert zwischen 50 und 900 eingeben"); return; } log({ type: "measure", key: "peakflow", v: n }, "Peak-Flow gespeichert"); } },
         inp, h("button", { class: "btn" }, "Speichern")),
       l ? h("p", { class: "note", text: `Zuletzt ${l.v} l/min um ${hhmm(l.t)}` }) : null,
       l && best ? zone(l.v, best) : !best ? h("p", { class: "note" }, "Mit deinem Bestwert zeigt Lindra die Ampel deines Notfallplans (", h("a", { href: "#/einstellungen/eintraege", text: "eintragen" }), ").") : null);
@@ -226,7 +226,7 @@ const TOOLS = {
     const level = v => v < 54 ? ["r", "Unter 54 mg/dl – deutlicher Unterzucker"] : v < 70 ? ["y", "Unter 70 mg/dl – Unterzucker"] : ["g", "70 mg/dl oder mehr – nicht mehr im Unterzucker-Bereich"];
     const recheck = a.recheckAt && a.recheckAt > Date.now();
     return h("div", { class: "card" }, h("h2", { text: "Blutzucker" }),
-      h("form", { class: "addrow", onsubmit: e => { e.preventDefault(); const n = Math.round(Number(inp.value)); if (!(n >= 10 && n <= 600)) { toast("Bitte einen Wert zwischen 10 und 600 eingeben"); return; } log({ type: "measure", key: "glucose", v: n }, "Wert gespeichert"); } },
+      h("form", { class: "addrow", novalidate: true, onsubmit: e => { e.preventDefault(); const n = Math.round(Number(inp.value.replace(",", "."))); if (!(n >= 10 && n <= 600)) { toast("Bitte einen Wert zwischen 10 und 600 eingeben"); return; } log({ type: "measure", key: "glucose", v: n }, "Wert gespeichert"); } },
         inp, h("button", { class: "btn" }, "Speichern")),
       l ? h("div", { class: "zone " + level(l.v)[0], text: `${l.v} mg/dl um ${hhmm(l.t)} · ${level(l.v)[1]}` }) : null,
       recheck ? h("div", { class: "info" }, "Erneut messen in ", h("b", { "data-countdown": a.recheckAt, text: mmss(a.recheckAt - Date.now()) }), " min")

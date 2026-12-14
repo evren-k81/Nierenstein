@@ -129,8 +129,8 @@ const PAGES = {
       S.p.trackers.includes("water") ? h("div", { class: "card" }, h("h2", { text: "Trinkziel pro Tag" }),
         h("div", { class: "seg" }, [2000, 2500, 3000, 3500].map(ml => h("button", { class: "chip", "aria-pressed": String(S.p.goals.waterMl === ml), onclick: () => commit(p => (p.goals.waterMl = ml)) }, (ml / 1000).toLocaleString("de-AT", { minimumFractionDigits: 1 }) + " l"))),
         h("p", { class: "note", text: "Bitte mit dem Arzt absprechen – bei manchen Herz- oder Nierenerkrankungen gelten andere Mengen." })) : null,
-      S.p.trackers.includes("peakflow") || S.p.conditions.includes("asthma") ? h("form", { class: "card", onsubmit: e => {
-        e.preventDefault(); const n = pf.value === "" ? null : Math.round(Number(pf.value));
+      S.p.trackers.includes("peakflow") || S.p.conditions.includes("asthma") ? h("form", { class: "card", novalidate: true, onsubmit: e => {
+        e.preventDefault(); const n = pf.value === "" ? null : Math.round(Number(pf.value.replace(",", ".")));
         if (n != null && !(n >= 50 && n <= 900)) { toast("Bitte einen Wert zwischen 50 und 900 eingeben"); return; }
         commit(p => (p.goals.peakflowBest = n)); toast("Gespeichert");
       } }, h("h2", { text: "Peak-Flow-Bestwert" }),
