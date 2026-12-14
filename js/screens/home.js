@@ -19,6 +19,7 @@ export function render(root) {
   mount(root, 
     topBar({ title: `${greeting()}, ${p.name}`, sub: fmtDay(Date.now()), right: profileButton() }),
     liveBar(),
+    p.demo ? h("div", { class: "info" }, h("b", { text: "Beispielprofil: " }), "Alle Einträge sind erfunden. Löschen unter Verwaltung → Profil & Sicherheit.") : null,
     pendingCard(),
     h("section", { class: "stack", "aria-label": "Anfall starten" },
       h("span", { class: "label", text: p.active ? "Deine Anfallsarten" : "Geht es los? Antippen zum Starten" }),

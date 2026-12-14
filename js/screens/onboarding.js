@@ -6,6 +6,7 @@ import * as store from "../store.js";
 import { S, login, go, commit } from "../state.js";
 import { pinPad, sw } from "../ui.js";
 import { startRestore } from "./login.js";
+import { createDemo, DEMO_PIN } from "../demo.js";
 
 const COLORS = ["#2f7fa6", "#7457b8", "#c75b3f", "#1f7f86", "#b8466f", "#3f5bb5", "#a8661a", "#4f7d4f"];
 let ob = null;
@@ -51,6 +52,12 @@ function welcome() {
     h("div", { class: "actions" },
       h("button", { class: "btn primary big", onclick: next }, "Los geht's"),
       restoreButton(),
+      // hidden while an old diary waits to be taken over, so nobody skips that by accident
+      ob.legacy ? null : h("button", { class: "btn ghost wide", type: "button", onclick: async e => {
+        e.currentTarget.disabled = true; e.currentTarget.textContent = "Beispiel wird angelegt …";
+        const r = await createDemo(); ob = null; login(r);
+        toast(`Beispielprofil mit erfundenen Daten – PIN ${DEMO_PIN}`, 5000); go("heute");
+      } }, icon("spark"), "Mit Beispieldaten ausprobieren"),
       hasProfiles ? h("a", { class: "btn ghost", href: "#/login" }, "Zurück zur Anmeldung") : null));
 }
 
